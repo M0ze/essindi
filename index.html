@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essindi — check a message before it costs you money</title>
+<meta name="description" content="Paste a suspicious SMS, WhatsApp message or call script. Essindi flags the red flags of mobile-money scams in Uganda and tells you what to do.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span aria-hidden="true">🛡️</span> <strong>Essindi</strong></div>
+  <p class="tagline">Check a message before it costs you money.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Essindi sections">
+  <button class="tab" role="tab" data-view="check" aria-selected="true">Check a message</button>
+  <button class="tab" role="tab" data-view="patterns" aria-selected="false">Scam patterns</button>
+  <button class="tab" role="tab" data-view="secret" aria-selected="false">Secret note</button>
+  <button class="tab" role="tab" data-view="protect" aria-selected="false">Stay safe</button>
+</nav>
+
+<main>
+  <section id="view-check" role="tabpanel" aria-label="Check a message">
+    <p class="lead">Paste the exact words you got — SMS, WhatsApp, a call script, or a message someone sent you about a delivery, loan, job or prize.</p>
+
+    <label class="sr" for="msg">Your message</label>
+    <textarea id="msg" rows="6" placeholder="e.g. URGENT: Your SIM will be deactivated in 2 hours. Verify here: http://mtn-verify.example.com"></textarea>
+
+    <div class="chips" id="examples" aria-label="Example messages"></div>
+
+    <div class="row">
+      <button class="btn primary" id="checkBtn">Check it</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+    </div>
+
+    <div id="result" aria-live="polite"></div>
+
+    <p class="fine">Essindi is a rule-based helper, not a bank, telco or police. It can miss things and it can be wrong. If money is at risk, act as if it is real: hang up, don't click, and call your provider on the number in your SIM menu or app.</p>
+  </section>
+
+  <section id="view-patterns" role="tabpanel" aria-label="Scam patterns" hidden>
+    <p class="lead">The inventory: the patterns we keep finding in Ugandan mobile scams. Each one is a real script shape, with the flags to look for and what to do.</p>
+    <label class="sr" for="q">Search patterns</label>
+    <input id="q" type="search" placeholder="Search: otp, loan, sim, prize…" autocomplete="off">
+    <div id="registry" class="cards"></div>
+    <p class="fine" id="count"></p>
+  </section>
+
+  <section id="view-secret" role="tabpanel" aria-label="Secret note" hidden>
+    <p class="lead">Send a one-off password or recovery code without putting it in WhatsApp. Everything runs in your browser — the text never leaves your phone.</p>
+
+    <label for="pass">Passphrase</label>
+    <input id="pass" type="password" autocomplete="off" placeholder="A phrase only you both know">
+    <p class="fine">Use a phrase, not a password you use elsewhere. If you lose it, nobody can recover the note — including us.</p>
+
+    <label for="secretIn">Text to protect</label>
+    <textarea id="secretIn" rows="4" placeholder="The secret..."></textarea>
+
+    <div class="row">
+      <button class="btn primary" id="encBtn">Encrypt</button>
+      <button class="btn ghost" id="decBtn">Decrypt</button>
+    </div>
+
+    <label for="secretOut" class="sr">Result</label>
+    <textarea id="secretOut" rows="4" readonly placeholder="Your result appears here"></textarea>
+    <button class="btn ghost" id="copyBtn">Copy result</button>
+
+    <div class="warnbox">
+      <strong>Good to know</strong>
+      <ul>
+        <li>This uses the browser's standard encryption (AES-GCM 256 with a key derived from your passphrase). It is not custom cryptography — nobody should ask you to invent your own.</li>
+        <li>Use it for one-off secrets: a password, a recovery code, a door code.</li>
+        <li><strong>Do not use it for your MTN/Airtel PIN or bank PIN.</strong> No legitimate person will ever ask you for those. Give those verbally in person or change them.</li>
+        <li>The recipient needs the same passphrase and the whole string. If any part is edited, it will not decrypt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="view-protect" role="tabpanel" aria-label="Stay safe" hidden>
+    <p class="lead">The habits that actually stop most Ugandan mobile scams. Pick the ones you will do this week.</p>
+    <ul class="checklist">
+      <li><strong>No code, ever.</strong> Nobody from your bank, telco, police or a "friend" needs your OTP, PIN or password. Not even to "help".</li>
+      <li><strong>Hang up and call back.</strong> If someone calls claiming to be your provider, hang up and call the number on your SIM card or in the official app — never the number they give you.</li>
+      <li><strong>You do not pay to receive money.</strong> Wrong transfer, refund, prize, release fee, "activation fee" — if you must pay first to get something, it is a scam.</li>
+      <li><strong>Slow down.</strong> Scams depend on speed. Urgency, threats and "within 2 hours" are the tells.</li>
+      <li><strong>Check the channel.</strong> A message from a number is not the person. Confirm with a call on a number you already had.</li>
+      <li><strong>Loan apps:</strong> read what permissions they want. An app that demands your contacts can use them against you. Use licensed, registered lenders only.</li>
+      <li><strong>Links:</strong> don't tap. Type the official address yourself, or use the app. Short links hide where they go.</li>
+      <li><strong>Family word:</strong> agree a code word with your close family for money requests. It defeats impersonation.</li>
+      <li><strong>Screenshot everything</strong> before blocking or deleting: number, time, message, account. It helps when you report.</li>
+      <li><strong>Report:</strong> tell your telco/bank, and report to the police and the national cyber security authority. Reporting is how the patterns get published.</li>
+    </ul>
+    <div class="warnbox">
+      <strong>If you already sent a code or money</strong>
+      <ol>
+        <li>Call your telco/bank now, on the official number, and ask to freeze or reverse.</li>
+        <li>Change your PIN/passwords from a device you trust.</li>
+        <li>Tell someone near you — do not handle it alone.</li>
+        <li>Report and keep the screenshots and the reference numbers.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Essindi · a practical scam-check tool for Ugandan mobile users. Built to be honest about its limits.</p>
+  <p id="buildinfo"></p>
+</footer>
+
+<div id="selftest" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
