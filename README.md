@@ -58,3 +58,41 @@ one, and the registry is also the content you sell to institutions.
     # http://localhost:8130/?selftest=1&iter=1000
 
 Runs the checker cases and a crypto roundtrip and writes results into the page.
+
+## Documents
+
+- [docs/PITCH.md](docs/PITCH.md) — one-page pitch for a SACCO, market
+  association, church, school or boda stage. Includes the starting price, the
+  explicit limits, and the ask.
+- [docs/FREE-SESSION-SCRIPT.md](docs/FREE-SESSION-SCRIPT.md) — the 30-minute
+  member session, minute by minute, with the objection handling and the
+  follow-up steps.
+
+## Deploy
+
+The site is static (no build step). Two options:
+
+**GitHub Pages** (already live for this repo): Settings → Pages → Deploy from
+a branch → `main` / `/ (root)` → Save. Then
+`https://m0ze.github.io/essindi/`.
+
+**Vercel**: import the GitHub repo, framework preset `Other`, build command
+empty, output directory `.`. Deploy. Vercel gives you a preview URL and
+production on push to `main`. Either host works; the app uses ES modules and
+needs https for the secret note (both provide it).
+
+After any deploy, open the site on a phone and check: the checker produces a
+verdict, the patterns list shows 12 cards, the secret note encrypts and
+decrypts, and nothing horizontal scrolls.
+
+## Status and limits
+
+- Working and tested: checker (11 automated tests + browser self-test), pattern
+  inventory (12 entries), secret note (roundtrip and wrong-passphrase tests).
+- Not included: accounts, saving reports, a backend, or any phone integration.
+  This is a static tool plus a document. Reporting and the weekly brief are
+  manual until there is a reason to automate them.
+- The checker is rule-based and can be wrong in both directions. It does not
+  know about messages it has no pattern for. Treat it as a second opinion, not
+  the decision.
+- No user data is collected or stored. The secret note never leaves the browser.
